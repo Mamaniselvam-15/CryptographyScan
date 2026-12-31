@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.next/
+next-env.d.ts
+coverage/
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/typechain-types/
+packages/contracts/deployments/localhost.json
+apps/api/src/generated/
+test-results/
+*.log
+*.tsbuildinfo
