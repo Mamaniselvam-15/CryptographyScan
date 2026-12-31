@@ -20,10 +20,10 @@ export async function createProduct(user: SessionUser, input: z.output<typeof cr
   const { quantity, serialNumber, batchNumber, manufacturingDate, expiryDate, location, idempotencyKey, ...info } = input;
   const productUid = randomCode("PRD-", 12);
   const serials = Array.from({ length: quantity }, (_, i) => quantity === 1 ? serialNumber : `${serialNumber}-${String(i + 1).padStart(4, "0")}`);
-  if (await prisma.productUnit.findFirst({ where: { manufacturerId: m.id, serialNumber: { in: serials } } }))
-    throw conflict("One or more of these serial numbers are already registered");
-
   try {
+    if (await prisma.productUnit.findFirst({ where: { manufacturerId: m.id, serialNumber: { in: serials } } }))
+      throw conflict("One or more of these serial numbers are already registered");
+
     const product = await prisma.$transaction(async (db) => {
       const p = await db.product.create({ data: { ...info, productUid, manufacturerId: m.id, idempotencyKey } });
       const b = await db.batch.create({ data: {
