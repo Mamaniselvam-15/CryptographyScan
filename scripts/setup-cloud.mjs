@@ -36,7 +36,7 @@ if (rpc?.origin !== "https://eth-sepolia.g.alchemy.com" ||
 }
 async function call(method, params = []) {
   try {
-    const res = await fetch(rpc, { method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
+    const res = await fetch(rpc, { method: "POST", redirect: "error", signal: globalThis.AbortSignal.timeout(15000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
     if (res.ok) return (await res.json()).result;
