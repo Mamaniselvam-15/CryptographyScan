@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">CryptographyScan</title>
+  <desc id="desc">Product verification on Ethereum Sepolia. A scan line crosses a barcode inside the project's shield.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#080f23"/><stop offset="1" stop-color="#102957"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#2563eb" stop-opacity=".6"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+    <linearGradient id="face" x2=".9" y2=".9"><stop stop-color="#307bff"/><stop offset="1" stop-color="#1139aa"/></linearGradient>
+    <linearGradient id="edge" x2=".7" y2="1"><stop stop-color="#9ef5ff"/><stop offset="1" stop-color="#4487ff"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#97cfff" opacity=".28"/></pattern>
+    <clipPath id="frame"><rect width="1200" height="330" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="330" fill="url(#bg)"/>
+    <rect x="660" width="540" height="330" fill="url(#dots)"/>
+    <circle cx="967" cy="175" r="290" fill="url(#aura)"/>
+    <g fill="none" stroke="#6dbeff" stroke-opacity=".27">
+      <circle cx="967" cy="165" r="143"/><circle cx="967" cy="165" r="174" stroke-dasharray="2 7"/><circle cx="967" cy="165" r="217"/>
+      <path d="M718 72h69l65 65h57m-180 104h77l41-41h54m137-65h38l58-58h80m-180 123h62l53 53h61"/>
+    </g>
+    <g fill="#74eaff"><circle cx="787" cy="72" r="4"/><circle cx="806" cy="241" r="4"/><circle cx="1134" cy="77" r="4"/><circle cx="1096" cy="200" r="4"/></g>
+    <g font-family="Segoe UI,Arial,sans-serif">
+      <path d="M65 77h34" stroke="#54e7ef" stroke-width="4"/>
+      <text x="116" y="84" font-size="18" font-weight="600" letter-spacing="3" fill="#88edf9">PRODUCT AUTHENTICATION</text>
+      <text x="59" y="184" font-size="81" font-weight="700" letter-spacing="-3.5" fill="#f7fbff">Cryptography<tspan fill="#62e5fa">Scan</tspan></text>
+      <text x="65" y="246" font-size="27" fill="#ccdcf5">Scan a barcode. Check the record on Ethereum.</text>
+    </g>
+    <g transform="translate(967 165)">
+      <path d="M0-109 95-73v65Q95 74 0 114Q-95 74-95-8v-65Z" fill="url(#face)" stroke="url(#edge)" stroke-width="3"/>
+      <path d="M0-97 84-65v57Q84 65 0 101Q-84 65-84-8v-57Z" fill="none" stroke="#b5dfff" stroke-opacity=".32"/>
+      <path d="M-51-39v76m11-76v76m21-76v76m27-76v76m33-76v76m10-76v76" stroke="white" stroke-width="4"/>
+      <path d="M-30-39v76m23-76v76m27-76v76m11-76v76" stroke="white" stroke-width="8"/>
+      <path d="M-123 0H123" stroke="#00fafb" stroke-width="17" opacity=".23"/>
+      <path d="M-123 0H123" stroke="#6cffff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
