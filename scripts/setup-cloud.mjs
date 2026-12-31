@@ -23,7 +23,7 @@ function update(file, values) {
 const db = URL.parse(config.DATABASE_URL);
 if (!db || !["postgres:", "postgresql:"].includes(db.protocol) ||
     !db.hostname.endsWith(".neon.tech") || !db.password || db.password === "PASSWORD" ||
-    db.pathname !== "/cryptographyscan" || db.searchParams.get("sslmode") !== "require") {
+    db.pathname.toLowerCase() !== "/cryptographyscan" || !["require", "verify-full"].includes(db.searchParams.get("sslmode"))) {
   fail("Set DATABASE_URL in apps/api/.env using the Neon cryptographyscan database URL with sslmode=require.");
 }
 const direct = new URL(db);

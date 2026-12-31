@@ -60,7 +60,10 @@ Open http://localhost:3000.
 **MetaMask (local):** add a network with RPC `http://127.0.0.1:8545`, chain ID `31337`, symbol `ETH`. Import two of the throwaway accounts printed by `chain:local`: Account #0 is the contract admin, Account #1 the manufacturer. Those keys are public; never use them on a real network. After restarting the local chain, deploy again, clear MetaMask's activity data (Settings → Advanced), and register new products: the old chain records no longer exist.
 
 ## 11–16. Walkthrough
-11. **First administrator:** `npm run admin:create` (asks for email, name and a hidden password). There is no web signup for admins.
+
+For an existing production administrator, create the ignored file `apps/api/.env.production-admin` locally. Set `ADMIN_EMAIL` to the account email and `NEON_HOST` to the direct production Neon hostname without credentials or a port. Run `node scripts/reset-production-admin.mjs` from the repository root. Confirm the email, paste the production connection string at the hidden prompt and enter the new password twice. A successful reset signs this administrator out of all sessions.
+
+11. **First administrator:** `npm run admin:create` asks for email, and name for a new account. Supply `ADMIN_PASSWORD` (10+ characters) securely via a masked prompt or secret manager, not shell history; remove it afterward. There is no web signup for admins.
 12. **Manufacturer:** in a second browser profile choose *Register as Manufacturer*, create the account, submit the company profile, then **Wallet → Sign ownership proof**. As admin (MetaMask on Account #0): **Manufacturer Approvals → Approve → Confirm**.
 13. **Register a product:** manufacturer → **Register Product**, complete the steps, then sign the transaction.
 14. **Barcodes:** download PNG/SVG on the product page, or print from **Barcode Generator**.

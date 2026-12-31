@@ -5,6 +5,22 @@ import { useState } from "react";
 import { Button, Card, Field, Input } from "@/components/ui";
 import { homeFor, signIn, signUp } from "@/lib/auth-client";
 
+async function authError(status: number, message?: string) {
+  if (status === 429) return "Too many attempts. Wait a minute before trying again.";
+  if (status === 401) return "Check your email and password and try again.";
+  if (status >= 500) {
+    try {
+      const url = new URL("/api/health", process.env.NEXT_PUBLIC_API_URL || window.location.origin);
+      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(4000) });
+      if (response.status === 503 && (await response.json())?.data?.database === "down") {
+        return "The database is unavailable. Please try again later.";
+      }
+    } catch { /* Health checks are best effort. */ }
+    return "The sign-in service is unavailable. Please try again later.";
+  }
+  return message || "The request failed (HTTP " + status + "). Please try again.";
+}
+
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const maker = useSearchParams().get("as") === "manufacturer";
   const [error, setError] = useState("");
@@ -17,7 +33,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       const r = mode === "login"
         ? await signIn.email({ email: f.email!, password: f.password! })
         : await signUp.email({ email: f.email!, password: f.password!, name: f.name! });
-      if (r.error) { setError(r.error.message || "The request failed. Please try again."); setBusy(false); return; }
+      if (r.error) { setError(await authError(r.error.status, r.error.message)); setBusy(false); return; }
       const role = (r.data.user as { role?: string }).role;
       window.location.assign(mode === "register" && maker ? "/dashboard/profile" : homeFor(role));
     } catch { setError("The server cannot be reached. Try again in a minute."); setBusy(false); }

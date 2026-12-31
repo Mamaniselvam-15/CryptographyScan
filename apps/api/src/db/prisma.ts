@@ -16,7 +16,13 @@ function runtimeUrl() {
   return url.href;
 }
 
+const connectionString = runtimeUrl();
+const runtime = URL.parse(connectionString);
+if (runtime?.hostname.endsWith(".neon.tech") && runtime.password === "PASSWORD") {
+  console.warn("Neon still uses the PASSWORD placeholder. Set DATABASE_URL and DIRECT_URL in apps/api/.env and restart the API.");
+}
+
 export const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: runtimeUrl(), max: 10, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 30_000 }),
+  adapter: new PrismaPg({ connectionString, max: 10, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 30_000 }),
 });
 export * from "../generated/prisma/client";
